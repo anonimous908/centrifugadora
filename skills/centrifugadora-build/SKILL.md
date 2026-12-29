@@ -15,7 +15,7 @@ Tu trabajo aquí es **pensar bien y producir una variante con alto potencial de 
 1. **Leer el estado real y elegir el mejor padre**
    - Revisa `contrato.md`. En la primera variante, parte de la semilla y ataca la debilidad principal de la línea base.
    - En iteraciones posteriores, lee de `bitacora.md` las élites vigentes, los **deltas ganadores transferibles**, los aprendizajes/descartes y el **último diagnóstico causal** (si el historial es largo, lee solo las últimas 4 filas).
-   - **Candidato pendiente de 1 turno**: si quedó un borrador prometedor de reinicio o una variante con avance claro pero 1 fallo menor reparable, dedícale este turno leyendo su archivo completo y el diagnóstico del fallo.
+   - **Candidato pendiente de 1 turno (sin encadenar fallos)**: si quedó un borrador prometedor de reinicio o una variante `FAIL` con avance claro y 1 fallo menor reparable, dedícale **como máximo 1 turno puro de reparación** (leyendo su archivo completo y el diagnóstico) **sin mezclar mejoras nuevas**, solo para asegurar un checkpoint `PASS`. Si tras ese turno sigue en `FAIL`, **prohibido seguir mutando padres inválidos**: descarta esa rama y vuelve a una élite viva sana o reinicia desde la semilla.
    - **Elige el padre por potencial real, no por inercia**: parte de `campeona` solo si es la mejor base para el cuello de botella actual. Si otra élite viva ya resuelve el caso/criterio donde `campeona` falla, tiene menos intentos con margen claro o `campeona` falló 2 veces seguidas, muta esa élite leyendo su archivo completo antes de editar.
    - **Si toca reiniciar enfoque (paradigma nuevo)**: ignora los diffs anteriores y las familias ya probadas; relee solo `contrato.md`, los aprendizajes generales y la **semilla original** para atacar el problema desde cero con una arquitectura distinta.
 
@@ -31,7 +31,7 @@ Tu trabajo aquí es **pensar bien y producir una variante con alto potencial de 
 
 4. **Aplicar un cambio limpio y coherente**
    - Prefiere ediciones acotadas (`SEARCH/REPLACE` o reescritura de bloque corto) respetando `EVOLVE-BLOCK` si existe y preservando el salto de línea final.
-   - Si una sola hipótesis requiere coordinar 2–3 archivos autorizados, aplícalo todo junto antes de probar; nunca mezcles dos hipótesis independientes en la misma variante.
+   - Si una sola hipótesis requiere coordinar 2–3 archivos autorizados, aplícalo todo junto antes de probar; nunca mezcles dos hipótesis independientes en la misma variante. En prompts o texto, corrige el **principio general** detrás del fallo, nunca parches pegados a la frase literal de un caso de prueba.
    - Si el parche falla por sintaxis/formato antes de probar, corrígelo una vez (máx. 1 reintento mecánico gratuito).
 
 5. **Entregar a evaluación**
